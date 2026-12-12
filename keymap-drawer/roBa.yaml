@@ -17,7 +17,7 @@ layers:
   - F
   - G
   - ''''
-  - '['
+  - {t: '[', h: LCTRL}
   - H
   - {t: J, h: LCTRL}
   - {t: K, h: SCROLL}
@@ -29,7 +29,7 @@ layers:
   - V
   - B
   - {t: ;, h: MAGNET}
-  - {t: ']', h: BLT}
+  - {t: ']', h: LCMD}
   - N
   - M
   - ','
@@ -129,7 +129,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '*'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   NUMBER:
@@ -281,7 +281,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '&bootloader'
+  - {t: '&bootloader', type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -369,7 +369,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''''
+  - {t: '''', h: LCTRL}
   - G
   - {t: F, h: LCTRL}
   - {t: D, h: LSHIFT}
@@ -381,7 +381,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ;
+  - {t: ;, h: LCMD}
   - B
   - V
   - C
@@ -521,6 +521,9 @@ combos:
 - p: [8, 9]
   k: ESCAPE
   l: [default, MIRROR]
+- p: [16, 28]
+  k: BLT
+  l: [default]
 - p: [17, 18]
   k: Gui+Z
   l: [MIRROR]
