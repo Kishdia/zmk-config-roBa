@@ -47,7 +47,22 @@ target=${1:-auto}
 case $target in
   auto)
     target=$(detect_side)
-    print "Detected on USB: $target half"
+    if [[ $target == right ]]; then
+      print "Detected on USB: right half (roBa_R)"
+    else
+      # The left half cannot be seen on USB, so "left" only means "roBa_R not found".
+      print "roBa_R is not on USB. Nothing identifies the left half, and an unplugged cable looks the same."
+      if [[ ! -t 0 ]]; then
+        print -u2 "Not interactive; run flash-left.zsh to flash the left half."
+        exit 1
+      fi
+      if ! read -q "?Is the LEFT half connected by USB? [y/N] "; then
+        print
+        print -u2 "Nothing flashed."
+        exit 1
+      fi
+      print
+    fi
     ;;
   right|left|reset) ;;
   *) print -u2 "usage: zsh scripts/flash.zsh [right|left|reset]   (no argument = auto-detect)"; exit 2 ;;
