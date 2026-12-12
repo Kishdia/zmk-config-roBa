@@ -6,7 +6,8 @@
 #   zsh scripts/flash-right.zsh    # right half (central; enough for keymap changes)
 #   zsh scripts/flash-left.zsh     # left half
 #   Connect only the half you flash by USB. A wrong half is refused:
-#   right needs roBa_R on USB; left stops if roBa_R shows up while waiting.
+#   right needs roBa_R on USB, left needs roBa_L; left also stops if roBa_R
+#   shows up while waiting.
 #   Both halves (e.g. after a ZMK version bump): flash-left.zsh, then flash-right.zsh.
 #   zsh scripts/flash.zsh reset    # settings_reset
 #
@@ -14,9 +15,11 @@
 #             left half  = double-tap its reset button.
 set -euo pipefail
 
-right_on_usb() {
-  ioreg -p IOUSB -l -w0 | grep -q -E '"(USB Product Name|kUSBProductString)" = "roBa_R"'
+on_usb() {
+  ioreg -p IOUSB -l -w0 | grep -q -E "\"(USB Product Name|kUSBProductString)\" = \"$1\""
 }
+right_on_usb() { on_usb roBa_R }
+left_on_usb()  { on_usb roBa_L }
 
 uf2_drive_present() {
   local v
@@ -27,19 +30,27 @@ uf2_drive_present() {
 }
 
 # Auto-detect which half is on USB (no argument).
-# ZMK v0.3.0: only the central (right) enables USB HID, and it names itself
-# after CONFIG_ZMK_KEYBOARD_NAME ("roBa_R"). The left peripheral shows no USB
-# device while running, so "no roBa_R on USB" means the left half.
+# Each half shows up on USB under its keyboard name: roBa_R / roBa_L
+# (roBa_L confirmed on hardware, 2026-12-12).
 detect_side() {
   if uf2_drive_present; then
     print -u2 "A UF2 bootloader drive is already mounted, so the half cannot be identified."
-    print -u2 "Reset it out of the bootloader (unplug and replug), or name the side: flash-left.zsh / flash-right.zsh."
+    print -u2 "Reset it out of the bootloader (unplug and replug) and run again."
     exit 1
   fi
-  if right_on_usb; then
+  local r=0 l=0
+  right_on_usb && r=1
+  left_on_usb && l=1
+  if (( r && l )); then
+    print -u2 "Both halves are on USB. Connect only the half you want to flash."
+    exit 1
+  elif (( r )); then
     print right
-  else
+  elif (( l )); then
     print left
+  else
+    print -u2 "Neither roBa_R nor roBa_L is on USB. Connect the half you want to flash (running normally)."
+    exit 1
   fi
 }
 
@@ -47,22 +58,7 @@ target=${1:-auto}
 case $target in
   auto)
     target=$(detect_side)
-    if [[ $target == right ]]; then
-      print "Detected on USB: right half (roBa_R)"
-    else
-      # The left half cannot be seen on USB, so "left" only means "roBa_R not found".
-      print "roBa_R is not on USB. Nothing identifies the left half, and an unplugged cable looks the same."
-      if [[ ! -t 0 ]]; then
-        print -u2 "Not interactive; run flash-left.zsh to flash the left half."
-        exit 1
-      fi
-      if ! read -q "?Is the LEFT half connected by USB? [y/N] "; then
-        print
-        print -u2 "Nothing flashed."
-        exit 1
-      fi
-      print
-    fi
+    print "Detected on USB: $target half"
     ;;
   right|left|reset) ;;
   *) print -u2 "usage: zsh scripts/flash.zsh [right|left|reset]   (no argument = auto-detect)"; exit 2 ;;
@@ -74,9 +70,9 @@ if [[ $target == right ]] && ! right_on_usb; then
   print -u2 "Connect the right half by USB (running normally, not in the bootloader) and run again."
   exit 1
 fi
-if [[ $target == left ]] && right_on_usb; then
-  print -u2 "The right half (roBa_R) is on USB. Nothing flashed."
-  print -u2 "Connect only the left half and run again."
+if [[ $target == left ]] && { right_on_usb || ! left_on_usb }; then
+  print -u2 "Expected only the left half (roBa_L) on USB. Nothing flashed."
+  print -u2 "Connect only the left half (running normally) and run again."
   exit 1
 fi
 
