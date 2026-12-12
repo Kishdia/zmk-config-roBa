@@ -17,7 +17,7 @@ layers:
   - F
   - G
   - ''''
-  - {t: '[', h: LCTRL}
+  - LCTRL
   - H
   - {t: J, h: LCTRL}
   - {t: K, h: SCROLL}
@@ -29,7 +29,7 @@ layers:
   - V
   - B
   - {t: ;, h: MAGNET}
-  - {t: ']', h: LCMD}
+  - LCMD
   - N
   - M
   - ','
@@ -131,7 +131,7 @@ layers:
   - {t: ▽, type: trans}
   - '*'
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - ''''
   NUMBER:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -369,7 +369,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: '''', h: LCTRL}
+  - {t: ▽, type: trans}
   - G
   - {t: F, h: LCTRL}
   - {t: D, h: LSHIFT}
@@ -381,7 +381,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ;, h: LCMD}
+  - {t: ▽, type: trans}
   - B
   - V
   - C
@@ -425,9 +425,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '='
-  - {t: ▽, type: trans}
+  - '['
+  - ']'
+  - ;
   - '`'
   - \
   - '='
