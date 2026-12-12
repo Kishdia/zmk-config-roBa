@@ -118,6 +118,88 @@
             require-prior-idle-ms = <80>;
             layers = <0>;
         };
+
+        // ---- One-hand (right) combos ----
+
+        escape-right {
+            timeout-ms = <25>;
+            bindings = <&kp ESCAPE>;
+            key-positions = <8 9>; // O + P (mirror layer: W + Q)
+            require-prior-idle-ms = <150>;
+            layers = <0 8>;
+        };
+
+        mirror-undo {
+            timeout-ms = <30>;
+            bindings = <&kp LG(Z)>;
+            key-positions = <17 18>; // mirror of F + G
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        mirror-redo {
+            timeout-ms = <30>;
+            bindings = <&kp LG(LS(Z))>;
+            key-positions = <29 30>; // mirror of V + B
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        mirror-command-alt-right_arrow {
+            timeout-ms = <30>;
+            bindings = <&kp LG(LA(RIGHT_ARROW))>;
+            key-positions = <30 31>; // mirror of C + V
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        mirror-command-alt-left_arrow {
+            timeout-ms = <30>;
+            bindings = <&kp LG(LA(LEFT_ARROW))>;
+            key-positions = <31 32>; // mirror of X + C
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        // Cmd sits on the ring finger (mirror S), so Cmd + ring-column letters
+        // (S, W, X) get their own combos.
+        mirror-save {
+            timeout-ms = <30>;
+            bindings = <&kp LG(S)>;
+            key-positions = <19 20>; // mirror D + S
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        mirror-close {
+            timeout-ms = <30>;
+            bindings = <&kp LG(W)>;
+            key-positions = <7 8>; // mirror E + W
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+
+        mirror-cut {
+            timeout-ms = <30>;
+            bindings = <&kp LG(X)>;
+            key-positions = <32 33>; // mirror X + Z
+            require-prior-idle-ms = <100>;
+            layers = <8>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        mirror_symbol {
+            if-layers = <2 8>;
+            then-layer = <9>;
+        };
+
+        mirror_magnet {
+            if-layers = <1 8>;
+            then-layer = <10>;
+        };
     };
 
     behaviors {
@@ -128,6 +210,42 @@
 
             tapping-term-ms = <200>;
         };
+
+        // Right-hand home-row modifier: hold = modifier, tap = letter.
+        // balanced: becomes the modifier when another key is pressed and released
+        // while held (Cmd+C), stays a letter on a fast roll ("jk").
+        hrm: home_row_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <220>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Thumb layer-tap for MIRROR. balanced: holding the thumb and tapping a key
+        // inside the tapping term still selects the layer. No quick-tap, so
+        // "space, then hold for a mirrored letter" works right after a Space tap.
+        lt_thumb: layer_tap_thumb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        // Pinky layer-tap (SYMBOL / FUNCTION). require-prior-idle keeps rolls
+        // like "ko-hi" or "ad" as letters.
+        lt_pinky: layer_tap_pinky {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <150>;
+            bindings = <&mo>, <&kp>;
+        };
     };
 
     keymap {
@@ -136,9 +254,9 @@
         default_layer {
             bindings = <
 &kp Q             &kp W          &kp E      &kp R             &kp T                                                        &kp Y        &kp U  &kp I      &kp O                 &kp P
-&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &kp LEFT_BRACKET     &kp H        &kp J  &lt 5 K    &kp L                 &kp MINUS
+&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &kp LEFT_BRACKET     &kp H        &hrm LCTRL J  &lt 5 K    &hrm LCMD L         &lt_pinky 2 MINUS
 &mt LEFT_SHIFT Z  &kp X          &kp C      &kp V             &kp B             &lt 7 SEMICOLON       &lt 6 RIGHT_BRACKET  &kp N        &kp M  &kp COMMA  &mt RIGHT_ALT PERIOD  &lt 1 SLASH
-&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &mt RIGHT_SHIFT TAB  &lt 2 SPACE                                          &lt 4 CAPS
+&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &mt RIGHT_SHIFT TAB  &lt_thumb 8 SPACE                                        &lt 4 CAPS
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -157,7 +275,7 @@
             bindings = <
 &kp NUMBER_1     &kp NUMBER_2   &kp NUMBER_3  &kp NUMBER_4  &kp N5                             &kp NUMBER_6      &kp N7                &kp N8                 &kp N9         &kp N0
 &kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PLUS       &kp EQUAL         &kp PERCENT           &kp CARET              &kp AMPERSAND  &kp ASTERISK
-&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans         &trans
+&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N0         &kp ASTERISK
 &trans           &trans         &trans        &trans        &trans  &trans      &trans         &trans                                                                        &trans
             >;
         };
@@ -192,7 +310,7 @@
         BLT {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans  &trans  &trans  &trans  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR_ALL
+&trans  &trans  &trans  &trans  &trans  &trans      &bootloader  &trans        &trans        &trans        &bootloader   &bt BT_CLR_ALL
 &trans  &trans  &trans  &trans  &trans  &trans      &trans       &trans        &trans        &trans        &trans        &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans  &trans      &trans       &trans                                                  &trans
             >;
@@ -204,6 +322,38 @@
 &trans  &kp RC(LA(U))  &kp RC(LA(I))           &kp RC(LA(UP_ARROW))     &kp RC(LA(F))  &trans      &trans  &trans  &kp LG(RA(RIGHT_ARROW))  &kp RA(LG(N))  &kp RA(LG(COMMA))  &trans
 &trans  &kp RC(LA(J))  &kp RC(LA(K))           &kp RC(LA(DOWN_ARROW))   &kp RC(LA(G))  &trans      &trans  &trans  &kp RA(LG(H))            &kp LG(RA(J))  &kp LG(RA(K))      &trans
 &trans  &trans         &trans                  &trans                   &trans         &trans      &trans  &trans                                                             &trans
+            >;
+        };
+
+        // 8: hold right thumb (Space) -> right hand types the left-hand keys, mirrored.
+        MIRROR {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                         &kp T   &kp R  &kp E  &kp W  &kp Q
+&trans  &trans  &trans  &trans  &trans  &trans      &kp SINGLE_QUOTE  &kp G  &hrm LCTRL F  &hrm LSHIFT D  &hrm LCMD S  &lt_pinky 2 A
+&trans  &trans  &trans  &trans  &trans  &trans      &kp SEMICOLON  &kp B   &kp V  &kp C  &hrm LALT X  &lt_pinky 1 Z
+&trans  &trans  &trans  &trans  &trans  &trans      &trans     &trans                       &trans
+            >;
+        };
+
+        // 9: MIRROR + SYMBOL (conditional) -> left-hand numbers and symbols, mirrored.
+        MIRROR_SYMBOL {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                              &kp N5  &kp N4      &kp N3         &kp N2       &kp N1
+&trans  &trans  &trans  &trans  &trans  &trans      &kp EXCLAMATION   &kp N1     &kp DOLLAR  &kp HASH       &kp AT_SIGN  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans            &kp EQUAL  &trans      &kp GRAVE      &kp BACKSLASH  &kp EQUAL
+&trans  &trans  &trans  &trans  &trans  &trans      &trans            &trans                                         &trans
+            >;
+        };
+
+        // 10: MIRROR + FUNCTION (conditional: thumb Space + pinky /) -> Magnet.
+        // Arrows as an inverted T on I/J/K/L, quarters on the corners U/O/M/.,
+        // thirds down the H column (Y/H/N), maximize on ",".
+        MAGNET_RIGHT {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &kp RC(LA(D))  &kp RC(LA(U))           &kp RC(LA(UP_ARROW))    &kp RC(LA(I))            &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp RC(LA(F))  &kp RC(LA(LEFT_ARROW))  &kp RC(LA(DOWN_ARROW))  &kp RC(LA(RIGHT_ARROW))  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp RC(LA(G))  &kp RC(LA(J))           &kp RC(LA(ENTER))       &kp RC(LA(K))            &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                                                   &trans
             >;
         };
     };
