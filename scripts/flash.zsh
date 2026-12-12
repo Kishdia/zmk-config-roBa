@@ -2,7 +2,7 @@
 # Flash the newest main build from GitHub Actions to roBa
 # (waits for it if it is still running).
 #
-#   zsh scripts/flash.zsh          # flashes whichever half is on USB (roBa_R / roBa_L)
+#   zsh scripts/flash.zsh          # flashes whichever half is on USB (roBa / roBa_L)
 #   zsh scripts/flash.zsh reset    # settings_reset
 #
 #   Connect only the half you flash by USB. Keymap changes need the right
@@ -15,7 +15,7 @@ set -euo pipefail
 on_usb() {
   ioreg -p IOUSB -l -w0 | grep -q -E "\"(USB Product Name|kUSBProductString)\" = \"$1\""
 }
-right_on_usb() { on_usb roBa_R }
+right_on_usb() { on_usb roBa }   # roBa_R.conf sets CONFIG_ZMK_KEYBOARD_NAME="roBa"
 left_on_usb()  { on_usb roBa_L }
 
 uf2_drive_present() {
@@ -27,12 +27,14 @@ uf2_drive_present() {
 }
 
 # Auto-detect which half is on USB (no argument).
-# Each half shows up on USB under its keyboard name: roBa_R / roBa_L
-# (roBa_L confirmed on hardware, 2026-12-12).
+# Each half shows up on USB under its keyboard name: right = "roBa",
+# left = "roBa_L" (both confirmed on hardware, 2026-12-12). In the UF2
+# bootloader both show as "XIAO nRF52840 Sense", so the half is unknown there.
 detect_side() {
   if uf2_drive_present; then
     print -u2 "A UF2 bootloader drive is already mounted, so the half cannot be identified."
-    print -u2 "Reset it out of the bootloader (unplug and replug) and run again."
+    print -u2 "Press its reset button once (or unplug it with the power switch off) to leave the bootloader, then run again."
+    print -u2 "Then enter the bootloader only when the script asks."
     exit 1
   fi
   local r=0 l=0
@@ -46,7 +48,7 @@ detect_side() {
   elif (( l )); then
     print left
   else
-    print -u2 "Neither roBa_R nor roBa_L is on USB. Connect the half you want to flash (running normally)."
+    print -u2 "Neither roBa (right) nor roBa_L (left) is on USB. Connect the half you want to flash (running normally)."
     exit 1
   fi
 }
@@ -63,7 +65,7 @@ esac
 sides=( $target )
 
 if [[ $target == right ]] && ! right_on_usb; then
-  print -u2 "The right half (roBa_R) is not on USB. Nothing flashed."
+  print -u2 "The right half (roBa) is not on USB. Nothing flashed."
   print -u2 "Connect the right half by USB (running normally, not in the bootloader) and run again."
   exit 1
 fi
@@ -123,7 +125,7 @@ flash_one() {
     # Guard for the left half: if the right half shows up on USB while we
     # wait, the drive that appears next would be the right one.
     if [[ $side == left ]] && (( i % 2 == 0 )) && right_on_usb; then
-      print -u2 "The right half (roBa_R) appeared on USB. Nothing flashed."
+      print -u2 "The right half (roBa) appeared on USB. Nothing flashed."
       print -u2 "Run again with only the half you want to flash connected."
       exit 1
     fi
