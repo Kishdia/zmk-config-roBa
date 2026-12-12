@@ -19,17 +19,17 @@ layers:
   - ''''
   - '['
   - H
-  - J
-  - K
-  - L
-  - '-'
+  - {t: J, h: LCMD}
+  - {t: K, h: LCTRL}
+  - {t: L, h: LSHIFT}
+  - {t: '-', h: SYMBOL}
   - {t: Z, h: LEFT SHIFT}
   - X
   - C
   - V
   - B
   - {t: ;, h: MAGNET}
-  - {t: ']', h: SYMBOL}
+  - {t: ']', h: BLT}
   - N
   - M
   - ','
@@ -106,18 +106,18 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - <
-  - '>'
+  - '*'
   - '%'
   - ^
   - '&'
-  - '*'
+  - {t: '*', type: held}
   - '='
   - \
   - '`'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: '>', type: held}
+  - '>'
   - {t: ▽, type: trans}
   - (
   - )
@@ -281,11 +281,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: '&bootloader', type: held}
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - '&bootloader'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - BT CLR ALL
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -293,7 +293,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -369,12 +369,12 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: LCMD, h: sticky}
+  - ''''
   - G
-  - F
-  - D
-  - S
-  - A
+  - {t: F, h: LCMD}
+  - {t: D, h: LCTRL}
+  - {t: S, h: LSHIFT}
+  - {t: A, h: SYMBOL}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -385,8 +385,8 @@ layers:
   - B
   - V
   - C
-  - X
-  - Z
+  - {t: X, h: LALT}
+  - {t: Z, h: FUNCTION}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -413,19 +413,19 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''''
+  - '!'
   - {t: ▽, type: trans}
   - $
   - '#'
   - '@'
-  - '!'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '`'
@@ -447,7 +447,20 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Ctl+Alt+D
+  - Ctl+Alt+U
+  - Ctl+Alt+UP ARROW
+  - Ctl+Alt+I
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctl+Alt+F
   - Ctl+Alt+LEFT ARROW
+  - Ctl+Alt+DOWN ARROW
   - Ctl+Alt+RIGHT ARROW
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -457,23 +470,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
-  - Ctl+Alt+F
-  - Ctl+Alt+UP ARROW
-  - Ctl+Alt+U
-  - Ctl+Alt+I
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
   - Ctl+Alt+G
-  - Ctl+Alt+DOWN ARROW
   - Ctl+Alt+J
+  - Ctl+Alt+ENTER
   - Ctl+Alt+K
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -481,8 +482,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
 combos:
 - p: [1, 2]
@@ -521,12 +521,6 @@ combos:
 - p: [8, 9]
   k: ESCAPE
   l: [default, MIRROR]
-- p: [16, 17]
-  k: BLT
-  l: [default]
-- p: [16, 28]
-  k: MAGNET_RIGHT
-  l: [default]
 - p: [17, 18]
   k: Gui+Z
   l: [MIRROR]
@@ -538,7 +532,4 @@ combos:
   l: [MIRROR]
 - p: [31, 32]
   k: Gui+Alt+LEFT ARROW
-  l: [MIRROR]
-- p: [20, 21]
-  k: {t: LCTRL, h: sticky}
   l: [MIRROR]
