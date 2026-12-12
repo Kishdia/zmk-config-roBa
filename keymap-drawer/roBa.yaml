@@ -17,11 +17,11 @@ layers:
   - F
   - G
   - ''''
-  - LCTRL
+  - {t: LCTRL, h: sticky}
   - H
-  - {t: J, h: LCTRL}
+  - J
   - {t: K, h: SCROLL}
-  - {t: L, h: LCMD}
+  - L
   - {t: '-', h: SYMBOL}
   - {t: Z, h: LEFT SHIFT}
   - X
@@ -29,7 +29,7 @@ layers:
   - V
   - B
   - {t: ;, h: MAGNET}
-  - LCMD
+  - {t: LCMD, h: sticky}
   - N
   - M
   - ','
@@ -43,7 +43,7 @@ layers:
   - LEFT SHIFT
   - {t: TAB, h: RIGHT SHIFT}
   - {t: SPACE, h: MIRROR}
-  - {t: CAPS, h: MOUSE}
+  - {t: LSHIFT, h: MOUSE}
   FUNCTION:
   - F1
   - F2
@@ -107,8 +107,8 @@ layers:
   - {t: ▽, type: trans}
   - +
   - '='
-  - '%'
-  - ^
+  - ''''
+  - '"'
   - '&'
   - {t: '*', type: held}
   - '='
@@ -131,7 +131,7 @@ layers:
   - {t: ▽, type: trans}
   - '*'
   - {t: ▽, type: trans}
-  - ''''
+  - {t: ▽, type: trans}
   NUMBER:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -371,9 +371,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - G
-  - {t: F, h: LCTRL}
-  - {t: D, h: LSHIFT}
-  - {t: S, h: LCMD}
+  - F
+  - D
+  - S
   - {t: A, h: SYMBOL}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -385,7 +385,7 @@ layers:
   - B
   - V
   - C
-  - {t: X, h: LALT}
+  - X
   - {t: Z, h: FUNCTION}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -535,13 +535,4 @@ combos:
   l: [MIRROR]
 - p: [31, 32]
   k: Gui+Alt+LEFT ARROW
-  l: [MIRROR]
-- p: [19, 20]
-  k: Gui+S
-  l: [MIRROR]
-- p: [7, 8]
-  k: Gui+W
-  l: [MIRROR]
-- p: [32, 33]
-  k: Gui+X
   l: [MIRROR]
