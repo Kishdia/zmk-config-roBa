@@ -2,9 +2,9 @@
 # Flash the newest main build from GitHub Actions to roBa
 # (waits for it if it is still running).
 #
-#   zsh scripts/flash.zsh          # right half (central; enough for keymap changes)
-#   zsh scripts/flash.zsh left     # left half
-#   zsh scripts/flash.zsh both     # right, then left (e.g. after a ZMK version bump)
+#   zsh scripts/flash-right.zsh    # right half (central; enough for keymap changes)
+#   zsh scripts/flash-left.zsh     # left half
+#   Both halves (e.g. after a ZMK version bump): flash-left.zsh, then flash-right.zsh.
 #   zsh scripts/flash.zsh reset    # settings_reset
 #
 # Bootloader: right half = hold [ + ] (BLT layer) and press L.
@@ -14,8 +14,7 @@ set -euo pipefail
 target=${1:-right}
 case $target in
   right|left|reset) sides=( $target ) ;;
-  both) sides=( right left ) ;;
-  *) print -u2 "usage: zsh scripts/flash.zsh [right|left|both|reset]"; exit 2 ;;
+  *) print -u2 "usage: zsh scripts/flash.zsh [right|left|reset]"; exit 2 ;;
 esac
 
 repo_dir=${0:A:h:h}
