@@ -2,14 +2,11 @@
 # Flash the newest main build from GitHub Actions to roBa
 # (waits for it if it is still running).
 #
-#   zsh scripts/flash.zsh          # auto: flashes whichever half is on USB
-#   zsh scripts/flash-right.zsh    # right half (central; enough for keymap changes)
-#   zsh scripts/flash-left.zsh     # left half
-#   Connect only the half you flash by USB. A wrong half is refused:
-#   right needs roBa_R on USB, left needs roBa_L; left also stops if roBa_R
-#   shows up while waiting.
-#   Both halves (e.g. after a ZMK version bump): flash-left.zsh, then flash-right.zsh.
+#   zsh scripts/flash.zsh          # flashes whichever half is on USB (roBa_R / roBa_L)
 #   zsh scripts/flash.zsh reset    # settings_reset
+#
+#   Connect only the half you flash by USB. Keymap changes need the right
+#   half only; after a ZMK version bump, run it once for each half.
 #
 # Bootloader: right half = hold [ + ] (BLT layer) and press L.
 #             left half  = double-tap its reset button.
