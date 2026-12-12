@@ -10,6 +10,11 @@
     require-prior-idle-ms = <30>;
 };
 
+// One-hand chains (Cmd tap -> Space hold -> key) can take over 1 s.
+&sk {
+    release-after-ms = <2000>;
+};
+
 &trackball {
     snipe-layers = <4>;
     scroll-layers = <5>;
