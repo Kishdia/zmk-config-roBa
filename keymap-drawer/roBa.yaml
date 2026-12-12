@@ -19,9 +19,9 @@ layers:
   - ''''
   - '['
   - H
-  - {t: J, h: LCMD}
-  - {t: K, h: LCTRL}
-  - {t: L, h: LSHIFT}
+  - {t: J, h: LCTRL}
+  - {t: K, h: LSHIFT}
+  - {t: L, h: LCMD}
   - {t: '-', h: SYMBOL}
   - {t: Z, h: LEFT SHIFT}
   - X
@@ -121,7 +121,7 @@ layers:
   - {t: ▽, type: trans}
   - (
   - )
-  - {t: ▽, type: trans}
+  - '0'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -285,7 +285,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '&bootloader'
   - BT CLR ALL
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -371,9 +371,9 @@ layers:
   - {t: ▽, type: trans}
   - ''''
   - G
-  - {t: F, h: LCMD}
-  - {t: D, h: LCTRL}
-  - {t: S, h: LSHIFT}
+  - {t: F, h: LCTRL}
+  - {t: D, h: LSHIFT}
+  - {t: S, h: LCMD}
   - {t: A, h: SYMBOL}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -381,7 +381,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - ;
   - B
   - V
   - C
@@ -414,7 +414,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '!'
-  - {t: ▽, type: trans}
+  - '1'
   - $
   - '#'
   - '@'
@@ -426,7 +426,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '='
   - {t: ▽, type: trans}
   - '`'
   - \
@@ -532,4 +532,13 @@ combos:
   l: [MIRROR]
 - p: [31, 32]
   k: Gui+Alt+LEFT ARROW
+  l: [MIRROR]
+- p: [19, 20]
+  k: Gui+S
+  l: [MIRROR]
+- p: [7, 8]
+  k: Gui+W
+  l: [MIRROR]
+- p: [32, 33]
+  k: Gui+X
   l: [MIRROR]
