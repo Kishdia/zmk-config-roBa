@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Flash the latest successful main build from GitHub Actions to roBa.
+# Flash the newest main build from GitHub Actions to roBa
+# (waits for it if it is still running).
 #
 #   zsh scripts/flash.zsh          # right half (central; enough for keymap changes)
 #   zsh scripts/flash.zsh left     # left half
@@ -20,16 +21,22 @@ esac
 repo_dir=${0:A:h:h}
 repo=$(git -C $repo_dir remote get-url origin | sed -E 's#.*github\.com[:/]##; s#\.git$##')
 
-# Latest successful build on main, and the newest run of any status.
-read -r run_id run_sha < <(gh run list -R $repo --branch main --workflow build.yml \
-  --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha[0:7])"')
-read -r new_status new_sha < <(gh run list -R $repo --branch main --workflow build.yml \
-  --limit 1 --json status,headSha --jq '.[0] | "\(.status) \(.headSha[0:7])"')
+# Newest build on main. If it is still running, wait for it to finish.
+read -r run_id run_sha run_status < <(gh run list -R $repo --branch main --workflow build.yml \
+  --limit 1 --json databaseId,headSha,status --jq '.[0] | "\(.databaseId) \(.headSha[0:7]) \(.status)"')
+
+if [[ $run_status != completed ]]; then
+  print "Build for $run_sha is $run_status; waiting for it to finish..."
+  gh run watch $run_id -R $repo --interval 15 > /dev/null || true
+fi
+
+conclusion=$(gh run view $run_id -R $repo --json conclusion --jq .conclusion)
+if [[ $conclusion != success ]]; then
+  print -u2 "Newest build for $run_sha ended with '$conclusion' (run $run_id). Nothing flashed."
+  exit 1
+fi
 
 print "Firmware: main @ $run_sha (run $run_id)"
-if [[ $new_sha != $run_sha ]]; then
-  print "Note: a newer build ($new_sha) is $new_status; this flashes the older successful one."
-fi
 
 tmp=$(mktemp -d)
 trap 'rm -rf $tmp' EXIT
