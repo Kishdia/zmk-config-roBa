@@ -169,32 +169,6 @@
             require-prior-idle-ms = <100>;
             layers = <8>;
         };
-
-        // Cmd sits on the ring finger (mirror S), so Cmd + ring-column letters
-        // (S, W, X) get their own combos.
-        mirror-save {
-            timeout-ms = <30>;
-            bindings = <&kp LG(S)>;
-            key-positions = <19 20>; // mirror D + S
-            require-prior-idle-ms = <100>;
-            layers = <8>;
-        };
-
-        mirror-close {
-            timeout-ms = <30>;
-            bindings = <&kp LG(W)>;
-            key-positions = <7 8>; // mirror E + W
-            require-prior-idle-ms = <100>;
-            layers = <8>;
-        };
-
-        mirror-cut {
-            timeout-ms = <30>;
-            bindings = <&kp LG(X)>;
-            key-positions = <32 33>; // mirror X + Z
-            require-prior-idle-ms = <100>;
-            layers = <8>;
-        };
     };
 
     conditional_layers {
@@ -220,28 +194,46 @@
             tapping-term-ms = <200>;
         };
 
-        // Right-hand home-row modifier: hold = modifier, tap = letter.
-        // balanced: becomes the modifier when another key is pressed and released
-        // while held (Cmd+C), stays a letter on a fast roll ("jk").
-        hrm: home_row_mod {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <220>;
-            quick-tap-ms = <150>;
-            require-prior-idle-ms = <150>;
-            bindings = <&kp>, <&kp>;
-        };
-
         // Thumb layer-tap for MIRROR. balanced: holding the thumb and tapping a key
         // inside the tapping term still selects the layer. No quick-tap, so
         // "space, then hold for a mirrored letter" works right after a Space tap.
+        // retro-tap: a slow lone press still types Space.
         lt_thumb: layer_tap_thumb {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <160>;
+            retro-tap;
             bindings = <&mo>, <&kp>;
+        };
+
+        // Mirror A: hold only by time, so rolls like "as" / "ar" stay letters.
+        lt_pinky_tp: layer_tap_pinky_tap_preferred {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <150>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        // Bottom pinky key (42): tap = one-shot Shift, hold = MOUSE layer.
+        lt_sk: layer_tap_sticky {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&sk>;
+        };
+
+        // Thumb Shift / Tab: balanced so Shift + letter needs no 200 ms wait.
+        mt_bal: mod_tap_balanced {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&kp>;
         };
 
         // Pinky layer-tap (SYMBOL / FUNCTION). require-prior-idle keeps rolls
@@ -263,9 +255,9 @@
         default_layer {
             bindings = <
 &kp Q             &kp W          &kp E      &kp R             &kp T                                                        &kp Y        &kp U  &kp I      &kp O                 &kp P
-&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &kp LCTRL            &kp H        &hrm LCTRL J  &lt 5 K    &hrm LCMD L         &lt_pinky 2 MINUS
-&mt LEFT_SHIFT Z  &kp X          &kp C      &kp V             &kp B             &lt 7 SEMICOLON       &kp LCMD             &kp N        &kp M  &kp COMMA  &mt RIGHT_ALT PERIOD  &lt 1 SLASH
-&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &mt RIGHT_SHIFT TAB  &lt_thumb 8 SPACE                                        &lt 4 CAPS
+&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &sk LCTRL            &kp H        &kp J  &lt 5 K    &kp L         &lt_pinky 2 MINUS
+&mt LEFT_SHIFT Z  &kp X          &kp C      &kp V             &kp B             &lt 7 SEMICOLON       &sk LCMD             &kp N        &kp M  &kp COMMA  &mt RIGHT_ALT PERIOD  &lt 1 SLASH
+&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &mt_bal RIGHT_SHIFT TAB  &lt_thumb 8 SPACE                                    &lt_sk 4 LSHIFT
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -283,9 +275,9 @@
         SYMBOL {
             bindings = <
 &kp NUMBER_1     &kp NUMBER_2   &kp NUMBER_3  &kp NUMBER_4  &kp N5                             &kp NUMBER_6      &kp N7                &kp N8                 &kp N9         &kp N0
-&kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PLUS       &kp EQUAL         &kp PERCENT           &kp CARET              &kp AMPERSAND  &kp ASTERISK
+&kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PLUS       &kp EQUAL         &kp SINGLE_QUOTE      &kp DOUBLE_QUOTES      &kp AMPERSAND  &kp ASTERISK
 &kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N0         &trans
-&trans           &trans         &trans        &trans        &trans  &trans      &kp ASTERISK   &trans                                                                        &kp SINGLE_QUOTE
+&trans           &trans         &trans        &trans        &trans  &trans      &kp ASTERISK   &trans                                                                        &trans
             >;
         };
 
@@ -338,8 +330,8 @@
         MIRROR {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                         &kp T   &kp R  &kp E  &kp W  &kp Q
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp G  &hrm LCTRL F  &hrm LSHIFT D  &hrm LCMD S  &lt_pinky 2 A
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp B   &kp V  &kp C  &hrm LALT X  &lt_pinky 1 Z
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp G  &kp F  &kp D  &kp S  &lt_pinky_tp 2 A
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp B   &kp V  &kp C  &kp X  &lt_pinky 1 Z
 &trans  &trans  &trans  &trans  &trans  &trans      &trans     &trans                       &trans
             >;
         };
