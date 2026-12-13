@@ -281,8 +281,8 @@
             bindings = <
 &kp NUMBER_1     &kp NUMBER_2   &kp NUMBER_3  &kp NUMBER_4  &kp N5                             &kp NUMBER_6      &kp N7                &kp N8                 &kp N9         &kp N0
 &kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PLUS       &kp EQUAL         &kp SINGLE_QUOTE      &kp DOUBLE_QUOTES      &kp AMPERSAND  &kp ASTERISK
-&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N0         &trans
-&trans           &trans         &trans        &trans        &trans  &trans      &kp ASTERISK   &trans                                                                        &trans
+&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp ASTERISK   &trans
+&trans           &trans         &trans        &trans        &trans  &trans      &trans         &trans                                                                      &trans
             >;
         };
 
