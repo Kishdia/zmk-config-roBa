@@ -345,7 +345,7 @@
         MIRROR_SYMBOL {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                              &kp N5  &kp N4      &kp N3         &kp N2       &kp N1
-&trans  &trans  &trans  &trans  &trans  &trans      &kp EXCLAMATION   &kp N1     &kp DOLLAR  &kp HASH       &kp AT_SIGN  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &kp EXCLAMATION   &kp SLASH  &kp DOLLAR  &kp HASH       &kp AT_SIGN  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SEMICOLON  &kp GRAVE      &kp BACKSLASH  &kp EQUAL
 &trans  &trans  &trans  &trans  &trans  &trans      &trans            &trans                                         &trans
             >;
