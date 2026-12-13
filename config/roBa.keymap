@@ -136,10 +136,9 @@
 
         // ] hold is Cmd now, so BLT moves to holding [ + ] together.
         blt-right {
-            timeout-ms = <30>;
+            timeout-ms = <60>;
             bindings = <&mo 6>;
             key-positions = <16 28>; // [ + ] (hold)
-            require-prior-idle-ms = <100>;
             layers = <0>;
         };
 
