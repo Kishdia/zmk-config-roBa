@@ -108,6 +108,14 @@
             layers = <0>;
         };
 
+        delete {
+            timeout-ms = <30>;
+            bindings = <&kp DELETE>;
+            key-positions = <20 21>; // L + -
+            require-prior-idle-ms = <100>;
+            layers = <0>;
+        };
+
         HENKAN {
             timeout-ms = <30>;
             bindings = <&kp LANG1>;
@@ -187,6 +195,11 @@
             if-layers = <1 8>;
             then-layer = <10>;
         };
+
+        function_low {
+            if-layers = <1 2>;
+            then-layer = <11>;
+        };
     };
 
     behaviors {
@@ -211,15 +224,24 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // Mirror A: hold only by time, so rolls like "as" / "ar" stay letters.
-        lt_pinky_tp: layer_tap_pinky_tap_preferred {
+        // Thumb layer-tap for SYMBOL on Tab. No retro-tap: a slow lone press types nothing.
+        lt_tab: layer_tap_tab {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <160>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        // Mirror A: Shift only by time, so rolls like "as" / "ar" stay letters.
+        mt_pinky_tp: mod_tap_pinky_tap_preferred {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <150>;
             require-prior-idle-ms = <150>;
-            bindings = <&mo>, <&kp>;
+            bindings = <&kp>, <&kp>;
         };
 
         // Bottom pinky key (42): tap = one-shot Shift, hold = MOUSE layer.
@@ -231,17 +253,20 @@
             bindings = <&mo>, <&sk>;
         };
 
-        // Thumb Shift / Tab: balanced so Shift + letter needs no 200 ms wait.
-        mt_bal: mod_tap_balanced {
+        // Minus key: hold = Shift, so Shift can be held together with a thumb layer.
+        // require-prior-idle keeps rolls like "ko-hi" as characters.
+        mt_pinky: mod_tap_pinky {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
         };
 
-        // Pinky layer-tap (SYMBOL / FUNCTION). require-prior-idle keeps rolls
-        // like "ko-hi" or "ad" as letters.
+        // Mirror Z: hold = FUNCTION (with MIRROR -> Magnet). require-prior-idle
+        // keeps rolls as letters.
         lt_pinky: layer_tap_pinky {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -259,9 +284,9 @@
         default_layer {
             bindings = <
 &kp Q             &kp W          &kp E      &kp R             &kp T                                                        &kp Y        &kp U  &kp I      &kp O                 &kp P
-&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &sk LCTRL            &kp H        &kp J  &lt 5 K    &kp L         &lt_pinky 2 MINUS
+&kp A             &kp S          &kp D      &kp F             &kp G             &kp SINGLE_QUOTE      &sk LCTRL            &kp H        &kp J  &lt 5 K    &kp L         &mt_pinky RIGHT_SHIFT MINUS
 &mt LEFT_SHIFT Z  &kp X          &kp C      &kp V             &kp B             &lt 7 SEMICOLON       &sk LCMD             &kp N        &kp M  &kp COMMA  &mt RIGHT_ALT PERIOD  &lt 1 SLASH
-&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &mt_bal RIGHT_SHIFT TAB  &lt_thumb 8 SPACE                                    &lt_sk 4 LSHIFT
+&kp EQUAL         &kp BACKSLASH  &kp GRAVE  &mt LCTRL DELETE  &kp LEFT_COMMAND  &kp LEFT_SHIFT        &lt_tab 2 TAB  &lt_thumb 8 SPACE                                    &lt_sk 4 LSHIFT
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -269,19 +294,19 @@
 
         FUNCTION {
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4  &kp F5                      &kp F6   &kp F7          &kp F8           &kp F9          &kp F10
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp F11  &kp DOWN_ARROW  &kp UP_ARROW     &trans          &kp F12
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans   &kp LEFT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                    &trans
+&kp F1  &kp F2  &kp F3  &kp F4  &kp F5                      &kp F6           &kp F7          &kp F8           &kp F9             &kp F10
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp F11          &kp DOWN_ARROW  &kp UP_ARROW     &kp LC(PAGE_DOWN)  &kp F12
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LC(PAGE_UP)  &kp LEFT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW     &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                               &trans
             >;
         };
 
         SYMBOL {
             bindings = <
-&kp NUMBER_1     &kp NUMBER_2   &kp NUMBER_3  &kp NUMBER_4  &kp N5                             &kp NUMBER_6      &kp N7                &kp N8                 &kp N9         &kp N0
-&kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PLUS       &kp EQUAL         &kp SINGLE_QUOTE      &kp DOUBLE_QUOTES      &kp AMPERSAND  &kp ASTERISK
-&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp ASTERISK   &trans
-&trans           &trans         &trans        &trans        &trans  &trans      &trans         &trans                                                                      &trans
+&kp NUMBER_1     &kp NUMBER_2   &kp NUMBER_3  &kp NUMBER_4  &kp N5                               &kp NUMBER_6  &kp N7            &kp N8                &kp N9                 &kp N0
+&kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR    &trans  &trans      &kp PERCENT       &kp EQUAL     &kp SLASH         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES
+&kp EQUAL        &kp BACKSLASH  &kp GRAVE     &trans        &trans  &trans      &kp SINGLE_QUOTE  &kp COLON     &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &kp SEMICOLON          &kp PLUS
+&trans           &trans         &trans        &trans        &trans  &trans      &trans            &trans                                                                     &trans
             >;
         };
 
@@ -334,19 +359,20 @@
         MIRROR {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                         &kp T   &kp R  &kp E  &kp W  &kp Q
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp G  &kp F  &kp D  &kp S  &lt_pinky_tp 2 A
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp G  &kp F  &kp D  &kp S  &mt_pinky_tp RIGHT_SHIFT A
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp B   &kp V  &kp C  &kp X  &lt_pinky 1 Z
 &trans  &trans  &trans  &trans  &trans  &trans      &trans     &trans                       &trans
             >;
         };
 
-        // 9: MIRROR + SYMBOL (conditional) -> left-hand numbers and symbols, mirrored.
+        // 9: MIRROR + SYMBOL (conditional: hold both thumb keys) -> mirrored 1-5 and the
+        // symbols that are not on SYMBOL.
         MIRROR_SYMBOL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                              &kp N5  &kp N4      &kp N3         &kp N2       &kp N1
-&trans  &trans  &trans  &trans  &trans  &trans      &kp EXCLAMATION   &kp CARET  &kp DOLLAR  &kp HASH       &kp AT_SIGN  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SEMICOLON  &kp GRAVE      &kp BACKSLASH  &kp PERCENT
-&trans  &trans  &trans  &trans  &trans  &trans      &trans            &trans                                         &trans
+&trans  &trans  &trans  &trans  &trans                               &kp N5     &kp N4         &kp N3     &kp N2         &kp N1
+&trans  &trans  &trans  &trans  &trans  &trans      &kp EXCLAMATION  &kp CARET  &kp DOLLAR     &kp HASH   &kp AT_SIGN    &kp UNDERSCORE
+&trans  &trans  &trans  &trans  &trans  &trans      &kp TILDE        &kp PIPE   &kp AMPERSAND  &kp GRAVE  &kp BACKSLASH  &kp ASTERISK
+&trans  &trans  &trans  &trans  &trans  &trans      &trans           &trans                                              &trans
             >;
         };
 
@@ -359,6 +385,16 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp RC(LA(F))  &kp RC(LA(LEFT_ARROW))  &kp RC(LA(DOWN_ARROW))  &kp RC(LA(RIGHT_ARROW))  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp RC(LA(G))  &kp RC(LA(J))           &kp RC(LA(ENTER))       &kp RC(LA(K))            &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                                                   &trans
+            >;
+        };
+
+        // 11: FUNCTION + SYMBOL (conditional: hold /, then thumb Tab) -> F1-F5 for the right hand.
+        FUNCTION_LOW {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
     };
