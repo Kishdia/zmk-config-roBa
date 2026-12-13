@@ -3,7 +3,11 @@
 # (waits for it if it is still running).
 #
 #   zsh scripts/flash.zsh          # flashes whichever half is on USB (roBa / roBa_L)
+#   zsh scripts/flash.zsh solo     # right half alone (left half unused, not searched for)
 #   zsh scripts/flash.zsh reset    # settings_reset
+#
+#   No argument flashes the normal right half, so while using solo, pass
+#   solo every time (otherwise the left-half search and its lag come back).
 #
 #   Connect only the half you flash by USB. Keymap changes need the right
 #   half only; after a ZMK version bump, run it once for each half.
@@ -59,12 +63,12 @@ case $target in
     target=$(detect_side)
     print "Detected on USB: $target half"
     ;;
-  right|left|reset) ;;
-  *) print -u2 "usage: zsh scripts/flash.zsh [right|left|reset]   (no argument = auto-detect)"; exit 2 ;;
+  right|left|solo|reset) ;;
+  *) print -u2 "usage: zsh scripts/flash.zsh [right|left|solo|reset]   (no argument = auto-detect)"; exit 2 ;;
 esac
 sides=( $target )
 
-if [[ $target == right ]] && ! right_on_usb; then
+if [[ $target == right || $target == solo ]] && ! right_on_usb; then
   print -u2 "The right half (roBa) is not on USB. Nothing flashed."
   print -u2 "Connect the right half by USB (running normally, not in the bootloader) and run again."
   exit 1
@@ -103,6 +107,7 @@ flash_one() {
   local side=$1 pattern
   case $side in
     right) pattern='roBa_R-*.uf2' ;;
+    solo)  pattern='roBa_R_solo-*.uf2' ;;
     left)  pattern='roBa_L-*.uf2' ;;
     reset) pattern='settings_reset-*.uf2' ;;
   esac
@@ -113,7 +118,7 @@ flash_one() {
   fi
 
   case $side in
-    right) print "Right half: hold [ + ] and press L. Waiting up to 120 s..." ;;
+    right|solo) print "Right half ($side): hold [ + ] and press L. Waiting up to 120 s..." ;;
     left)  print "Left half: double-tap its reset button. Waiting up to 120 s..." ;;
     reset) print "Put the half to reset into the bootloader. Waiting up to 120 s..." ;;
   esac
