@@ -22,7 +22,7 @@ layers:
   - J
   - {t: K, h: SCROLL}
   - L
-  - {t: '-', h: SYMBOL}
+  - {t: '-', h: RIGHT SHIFT}
   - {t: Z, h: LEFT SHIFT}
   - X
   - C
@@ -41,7 +41,7 @@ layers:
   - {t: DELETE, h: LCTRL}
   - LEFT COMMAND
   - LEFT SHIFT
-  - {t: TAB, h: RIGHT SHIFT}
+  - {t: TAB, h: SYMBOL}
   - {t: SPACE, h: MIRROR}
   - {t: LSHIFT, h: MOUSE}
   FUNCTION:
@@ -65,7 +65,7 @@ layers:
   - F11
   - DOWN ARROW
   - UP ARROW
-  - {t: ▽, type: trans}
+  - Ctl+PAGE DOWN
   - F12
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -74,7 +74,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Ctl+PAGE UP
   - LEFT ARROW
   - RIGHT ARROW
   - DOWN ARROW
@@ -105,31 +105,31 @@ layers:
   - $
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - +
+  - '%'
   - '='
-  - ''''
+  - /
+  - (
+  - )
   - '"'
-  - '&'
-  - {t: '*', type: held}
   - '='
   - \
   - '`'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - <
-  - '>'
-  - (
-  - )
-  - '*'
+  - ''''
+  - ':'
+  - '['
+  - ']'
+  - ;
+  - +
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   NUMBER:
@@ -374,7 +374,7 @@ layers:
   - F
   - D
   - S
-  - {t: A, h: SYMBOL}
+  - {t: A, h: RIGHT SHIFT}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -418,26 +418,26 @@ layers:
   - $
   - '#'
   - '@'
-  - {type: held}
+  - _
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '['
-  - ']'
-  - ;
+  - '~'
+  - '|'
+  - '&'
   - '`'
   - \
-  - '%'
+  - '*'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {type: held}
   - {t: ▽, type: trans}
   MAGNET_RIGHT:
@@ -484,6 +484,50 @@ layers:
   - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
+  FUNCTION_LOW:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
 combos:
 - p: [1, 2]
   k: ESCAPE
@@ -511,6 +555,9 @@ combos:
   l: [default]
 - p: [31, 32]
   k: BACKSPACE
+  l: [default]
+- p: [20, 21]
+  k: DELETE
   l: [default]
 - p: [18, 19]
   k: LANG1
