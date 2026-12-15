@@ -116,6 +116,14 @@
             layers = <0>;
         };
 
+        // No prior-idle, so it works mid-word (foo_bar). "hj" never occurs in text.
+        underscore {
+            timeout-ms = <30>;
+            bindings = <&kp UNDERSCORE>;
+            key-positions = <17 18>; // H + J
+            layers = <0>;
+        };
+
         HENKAN {
             timeout-ms = <30>;
             bindings = <&kp LANG1>;
