@@ -124,6 +124,14 @@
             layers = <0>;
         };
 
+        // Vertical pair; "jm" never occurs in text. No prior-idle, like underscore.
+        question {
+            timeout-ms = <30>;
+            bindings = <&kp QUESTION>;
+            key-positions = <18 30>; // J + M
+            layers = <0>;
+        };
+
         HENKAN {
             timeout-ms = <30>;
             bindings = <&kp LANG1>;
