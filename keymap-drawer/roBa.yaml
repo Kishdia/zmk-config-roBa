@@ -562,6 +562,9 @@ combos:
 - p: [17, 18]
   k: _
   l: [default]
+- p: [18, 30]
+  k: '?'
+  l: [default]
 - p: [18, 19]
   k: LANG1
   l: [default]
