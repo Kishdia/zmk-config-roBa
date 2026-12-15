@@ -43,7 +43,7 @@ layers:
   - LEFT SHIFT
   - {t: TAB, h: SYMBOL}
   - {t: SPACE, h: MIRROR}
-  - {t: LSHIFT, h: MOUSE}
+  - '&td_shift'
   FUNCTION:
   - F1
   - F2
@@ -183,9 +183,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Gui+Sft+4
-  - {t: ▽, type: trans}
-  - Alt+Gui+UP ARROW
-  - {t: ▽, type: trans}
+  - Gui+C
+  - Gui+V
+  - Gui+W
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -197,8 +197,8 @@ layers:
   - Gui+UP ARROW
   - '&mkp MB1'
   - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Ctl+PAGE UP
+  - Ctl+PAGE DOWN
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -219,7 +219,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   SCROLL:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -558,6 +558,9 @@ combos:
   l: [default]
 - p: [20, 21]
   k: DELETE
+  l: [default]
+- p: [17, 18]
+  k: _
   l: [default]
 - p: [18, 19]
   k: LANG1
