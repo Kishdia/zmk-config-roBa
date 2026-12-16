@@ -570,7 +570,7 @@ combos:
   l: [default]
 - p: [30, 31]
   k: LANG2
-  l: [default]
+  l: [default, NUMBER]
 - p: [5, 17]
   k: {t: NUMBER, h: toggle}
   l: [default, NUMBER]

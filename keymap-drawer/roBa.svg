@@ -960,12 +960,16 @@ path.combo {
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g class="combo combopos-0">
+<rect rx="6" ry="6" x="574" y="131" width="28" height="26" class="combo"/>
+<text x="588" y="144" class="combo tap">LANG2</text>
+</g>
+<g class="combo combopos-1">
 <rect rx="6" ry="6" x="490" y="58" width="28" height="26" class="combo"/>
 <a href="#NUMBER">
 <text x="504" y="71" class="combo tap layer-activator">NUMBER</text>
 </a><text x="504" y="82" class="combo hold">toggle</text>
 </g>
-<g class="combo combopos-1">
+<g class="combo combopos-2">
 <rect rx="6" ry="6" x="687" y="39" width="28" height="26" class="combo"/>
 <text x="701" y="52" class="combo tap"><tspan style="font-size: 88%">&amp;esc_num</tspan></text>
 </g>
