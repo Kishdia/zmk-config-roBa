@@ -158,6 +158,14 @@
             layers = <0 3>;
         };
 
+        // Escape-right inside NUMBER: send Escape and leave the numpad.
+        escape-number {
+            timeout-ms = <25>;
+            bindings = <&esc_num>;
+            key-positions = <8 9>; // O + P (= 9 + Backspace on NUMBER)
+            layers = <3>;
+        };
+
         escape-right {
             timeout-ms = <25>;
             bindings = <&kp ESCAPE>;
@@ -223,6 +231,15 @@
         function_low {
             if-layers = <1 2>;
             then-layer = <11>;
+        };
+    };
+
+    macros {
+        // Escape, then back to the default layer (unlocks NUMBER).
+        esc_num: esc_num {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp ESCAPE &to 0>;
         };
     };
 
