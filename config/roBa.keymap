@@ -150,6 +150,14 @@
 
         // ---- One-hand (right) combos ----
 
+        // Vertical pair; "yh" never occurs in text. Same combo locks and unlocks NUMBER.
+        number-toggle {
+            timeout-ms = <30>;
+            bindings = <&tog 3>;
+            key-positions = <5 17>; // Y + H
+            layers = <0 3>;
+        };
+
         escape-right {
             timeout-ms = <25>;
             bindings = <&kp ESCAPE>;
@@ -335,12 +343,13 @@
             >;
         };
 
+        // 3: right-hand numpad, locked with Y + H (combo above). Thumbs: Tab = Enter, Space = 0.
         NUMBER {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &kp ASTERISK     &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PERCENT
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp PLUS         &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp MINUS
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp SLASH
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                              &trans
+&trans  &trans  &trans  &trans  &trans                         &kp ASTERISK  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp BACKSPACE
+&trans  &trans  &trans  &trans  &trans  &trans      &kp COMMA    &kp PLUS      &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp MINUS
+&trans  &trans  &trans  &trans  &trans  &trans      &kp PERCENT  &kp PERIOD    &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp SLASH
+&trans  &trans  &trans  &trans  &trans  &trans      &kp ENTER    &kp KP_NUMBER_0                                                  &trans
             >;
         };
 
