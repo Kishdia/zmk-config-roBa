@@ -374,24 +374,28 @@ path.combo {
 <text x="560" y="120" class="combo tap">?</text>
 </g>
 <g class="combo combopos-12">
+<rect rx="6" ry="6" x="603" y="99" width="28" height="26" class="combo"/>
+<text x="617" y="112" class="combo tap">!</text>
+</g>
+<g class="combo combopos-13">
 <rect rx="6" ry="6" x="574" y="75" width="28" height="26" class="combo"/>
 <text x="588" y="88" class="combo tap">LANG1</text>
 </g>
-<g class="combo combopos-13">
+<g class="combo combopos-14">
 <rect rx="6" ry="6" x="574" y="131" width="28" height="26" class="combo"/>
 <text x="588" y="144" class="combo tap">LANG2</text>
 </g>
-<g class="combo combopos-14">
+<g class="combo combopos-15">
 <rect rx="6" ry="6" x="490" y="58" width="28" height="26" class="combo"/>
 <a href="#NUMBER">
 <text x="504" y="71" class="combo tap layer-activator">NUMBER</text>
 </a><text x="504" y="82" class="combo hold">toggle</text>
 </g>
-<g class="combo combopos-15">
+<g class="combo combopos-16">
 <rect rx="6" ry="6" x="687" y="39" width="28" height="26" class="combo"/>
 <text x="701" y="52" class="combo tap">ESCAPE</text>
 </g>
-<g class="combo combopos-16">
+<g class="combo combopos-17">
 <rect rx="6" ry="6" x="434" y="127" width="28" height="26" class="combo"/>
 <a href="#BLT">
 <text x="448" y="140" class="combo tap layer-activator">BLT</text>
