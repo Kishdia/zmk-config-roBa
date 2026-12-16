@@ -575,6 +575,9 @@ combos:
   k: {t: NUMBER, h: toggle}
   l: [default, NUMBER]
 - p: [8, 9]
+  k: '&esc_num'
+  l: [NUMBER]
+- p: [8, 9]
   k: ESCAPE
   l: [default, MIRROR]
 - p: [16, 28]

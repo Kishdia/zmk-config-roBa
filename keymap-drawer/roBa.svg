@@ -965,6 +965,10 @@ path.combo {
 <text x="504" y="71" class="combo tap layer-activator">NUMBER</text>
 </a><text x="504" y="82" class="combo hold">toggle</text>
 </g>
+<g class="combo combopos-1">
+<rect rx="6" ry="6" x="687" y="39" width="28" height="26" class="combo"/>
+<text x="701" y="52" class="combo tap"><tspan style="font-size: 88%">&amp;esc_num</tspan></text>
+</g>
 </g>
 </g>
 <g transform="translate(30, 1355)" class="layer-MOUSE">
