@@ -132,6 +132,14 @@
             layers = <0>;
         };
 
+        // Vertical pair next to "?"; "k," never occurs in text. No prior-idle, like question.
+        exclamation {
+            timeout-ms = <30>;
+            bindings = <&kp EXCLAMATION>;
+            key-positions = <19 31>; // K + ,
+            layers = <0>;
+        };
+
         HENKAN {
             timeout-ms = <30>;
             bindings = <&kp LANG1>;
