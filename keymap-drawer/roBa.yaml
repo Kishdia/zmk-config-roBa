@@ -142,14 +142,14 @@ layers:
   - KP 7
   - KP 8
   - KP 9
-  - '%'
+  - BACKSPACE
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - ','
   - +
   - KP 4
   - KP 5
@@ -161,8 +161,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - KP 0
+  - '%'
+  - .
   - KP 1
   - KP 2
   - KP 3
@@ -173,8 +173,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - ENTER
+  - KP 0
   - {t: ▽, type: trans}
   MOUSE:
   - {t: ▽, type: trans}
@@ -571,6 +571,9 @@ combos:
 - p: [30, 31]
   k: LANG2
   l: [default]
+- p: [5, 17]
+  k: {t: NUMBER, h: toggle}
+  l: [default, NUMBER]
 - p: [8, 9]
   k: ESCAPE
   l: [default, MIRROR]
