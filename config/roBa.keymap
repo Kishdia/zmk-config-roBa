@@ -143,9 +143,9 @@
         EISU {
             timeout-ms = <30>;
             bindings = <&kp LANG2>;
-            key-positions = <30 31>; // M + ,
+            key-positions = <30 31>; // M + , (= 1 + 2 on NUMBER)
             require-prior-idle-ms = <80>;
-            layers = <0>;
+            layers = <0 3>;
         };
 
         // ---- One-hand (right) combos ----
