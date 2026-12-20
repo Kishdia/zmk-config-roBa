@@ -10,7 +10,7 @@ layers:
   - U
   - I
   - O
-  - P
+  - S
   - A
   - S
   - D
@@ -21,8 +21,8 @@ layers:
   - H
   - J
   - {t: K, h: SCROLL}
-  - L
-  - {t: '-', h: RIGHT SHIFT}
+  - A
+  - T
   - {t: Z, h: LEFT SHIFT}
   - X
   - C
@@ -358,11 +358,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - T
+  - Q
   - R
   - E
   - W
-  - Q
+  - P
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -373,8 +373,8 @@ layers:
   - G
   - F
   - D
-  - S
-  - {t: A, h: RIGHT SHIFT}
+  - L
+  - '-'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
