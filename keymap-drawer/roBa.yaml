@@ -217,8 +217,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - LCMD
+  - LSHIFT
   - {t: ▽, type: trans}
   SCROLL:
   - {t: ▽, type: trans}
