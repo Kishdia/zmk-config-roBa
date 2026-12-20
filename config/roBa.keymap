@@ -368,12 +368,14 @@
             >;
         };
 
+        // 4: hold the bottom-right key. That key is also Shift, so the thumbs hold the
+        // modifiers for clicks here: Space = Shift (range select), Tab = Cmd (add to selection).
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &kp LG(LS(NUMBER_4))  &kp LG(C)           &kp LG(V)             &kp LG(W)         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LG(UP_ARROW)      &mkp MB1            &mkp MB2              &kp LC(PAGE_UP)   &kp LC(PAGE_DOWN)
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LG(DOWN_ARROW)    &kp LG(LEFT_ARROW)  &kp LG(RIGHT_ARROW)   &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                                  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &kp LCMD  &kp LSHIFT                                                            &trans
             >;
         };
 
