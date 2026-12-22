@@ -10,7 +10,7 @@ layers:
   - U
   - I
   - O
-  - S
+  - T
   - A
   - S
   - D
@@ -21,8 +21,8 @@ layers:
   - H
   - J
   - {t: K, h: SCROLL}
+  - S
   - A
-  - T
   - {t: Z, h: LEFT SHIFT}
   - X
   - C
@@ -580,9 +580,12 @@ combos:
 - p: [8, 9]
   k: '&esc_num'
   l: [NUMBER]
+- p: [29, 30]
+  k: ESCAPE
+  l: [default]
 - p: [8, 9]
   k: ESCAPE
-  l: [default, MIRROR]
+  l: [MIRROR]
 - p: [16, 28]
   k: BLT
   l: [default]
